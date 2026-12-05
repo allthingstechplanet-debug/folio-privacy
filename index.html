@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio Privacy Policy</title>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; color: #1a1a1a; max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; }
+h2 { font-size: 20px; margin-top: 32px; }
+h3 { font-size: 17px; margin-top: 24px; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+th, td { border: 1px solid #ccc; padding: 8px 10px; text-align: left; font-size: 15px; }
+a { color: #1f4fd8; }
+.muted { color: #555; }
+</style>
+</head>
+<body>
+<h1>Folio Privacy Policy</h1>
+<p class="muted"><strong>Last updated:</strong> 5 December 2026<br>
+<strong>App:</strong> Folio (iOS), bundle ID com.folio.pdfeditor</p>
+
+<p>Folio does not operate its own accounts or servers. This policy describes how Folio handles data as the app is built today.</p>
+
+<h2>Summary</h2>
+<table>
+<tr><th>Data</th><th>Stored on this device</th><th>Leaves this device</th></tr>
+<tr><td>PDF files you import or create</td><td>Yes (Folio library)</td><td>Only if you use Folio Plus iCloud sync</td></tr>
+<tr><td>Folder names and library index</td><td>Yes</td><td>Only with Folio Plus iCloud sync</td></tr>
+<tr><td>Hand-drawn signatures</td><td>Yes</td><td>No</td></tr>
+<tr><td>PDF passwords you type</td><td>In memory while unlocking or protecting</td><td>No (not saved, not synced)</td></tr>
+<tr><td>Face ID / Touch ID templates</td><td>No (iOS holds them)</td><td>No</td></tr>
+<tr><td>App lock and require Face ID file flags</td><td>Yes (UserDefaults)</td><td>No</td></tr>
+<tr><td>Purchase and Apple ID</td><td>No</td><td>Handled by Apple (StoreKit / App Store)</td></tr>
+<tr><td>Analytics, ads, crash reporters</td><td>None</td><td>None</td></tr>
+</table>
+
+<p>Folio does <strong>not</strong> include third-party analytics, advertising SDKs, or tracking. It does <strong>not</strong> use the App Tracking Transparency prompt because it does not track you across apps or websites.</p>
+
+<h2>Who is responsible</h2>
+<p>Folio is provided by AllthingsTechPlanet, the developer listed on the App Store product page. Apple provides iOS, iCloud / CloudKit, Face ID / Touch ID, and in-app purchases. We do not run a Folio backend that receives your PDFs.</p>
+
+<h2>Information Folio accesses on the device</h2>
+<h3>Files you choose</h3>
+<p>Folio reads PDF documents only when you import them with the system document picker (Files, iCloud Drive, and other locations you pick), open them from another app with Save to Folio (share extension), open a folio:// link Folio registered, or create them inside Folio (merge, split, compress, protect, OCR, and similar tools).</p>
+<p>Imported files are <strong>copied</strong> into Folio's app container (FolioLibrary). Folio does not browse your photo library, contacts, calendar, or microphone. It does not need camera or photo-library permission.</p>
+
+<h3>File metadata</h3>
+<p>For library rows Folio reads the copy's display name, page count, file size, and modification date so it can show My Files and Recent. Those timestamps come from files inside Folio's container.</p>
+
+<h3>Signatures</h3>
+<p>Signatures you draw with PencilKit are stored as PNG images in Folio's container on this device. They are <strong>not</strong> uploaded to CloudKit in the current app.</p>
+
+<h3>Optional app and file lock</h3>
+<p>If you turn on Face ID or Touch ID, Folio stores only boolean flags (app lock on/off, and which library file IDs require a check). <strong>Biometric templates never enter Folio.</strong> iOS evaluates Face ID, Touch ID, or device passcode locally through LocalAuthentication.</p>
+
+<h3>PDF passwords and encryption</h3>
+<p>When you open a locked PDF, protect a copy, or remove a password, Folio uses the string you type in that session with PDFKit. Passwords are not written to UserDefaults, the library index, CloudKit, or analytics. Remove Password only runs after you confirm you own the file or are authorized to decrypt it; Folio does not guess or bypass passwords.</p>
+
+<h3>On-device OCR</h3>
+<p>Vision OCR runs on this device. Page images are not sent to a Folio or third-party recognition server.</p>
+
+<h2>Information that can leave the device</h2>
+<h3>iCloud sync (Folio Plus, optional)</h3>
+<p>If you subscribe to Folio Plus and iCloud is available, Folio may upload and download PDF file bytes (CloudKit CKAsset in your <strong>private</strong> database), display names, folder names, folder parent IDs, and update times.</p>
+<p>Container: iCloud.com.folio.pdfeditor. Sync uses Apple's CloudKit; data is associated with the iCloud account signed in on the device. Folio does not operate that infrastructure and cannot read your private database from a Folio server (there is none).</p>
+<p>If Folio Plus is inactive, iCloud is off, or CloudKit is unavailable, PDFs stay in the on-device library only. Turning off Plus stops new sync from Folio. Copies already in your iCloud private database remain until you delete them in Folio (which tombstones/deletes CloudKit records) or manage iCloud data in iOS Settings.</p>
+
+<h3>In-app purchases</h3>
+<p>Folio Plus uses StoreKit 2. Apple processes the Apple ID, payment, and subscription status. Folio stores entitlement state from StoreKit transactions on device (which product IDs are active). Folio does not receive your card number.</p>
+
+<h3>Network otherwise</h3>
+<p>Aside from CloudKit (when Plus sync runs) and Apple's StoreKit / App Store endpoints, Folio does not call a Folio API. Opening Terms of Use uses Apple's standard EULA URL. If you later host this policy on your own site, that page is loaded in Safari when the user follows the hosted link.</p>
+
+<h3>Share extension</h3>
+<p>Save to Folio copies a PDF into the App Group group.com.folio.pdfeditor on the device so the main app can import it. That copy does not leave the device unless you later sync the library with Folio Plus.</p>
+
+<h2>How Folio uses data</h2>
+<p><strong>App functionality:</strong> open, edit, annotate, export, and organize PDFs; optional iCloud library sync; optional Face ID lock; subscription unlock.<br>
+<strong>Not used for:</strong> advertising, marketing lists, data brokers, or tracking.</p>
+<p>Folio does not sell personal information.</p>
+
+<h2>Retention and deletion</h2>
+<p>Library PDFs remain until you delete them in Folio or remove the app (which deletes the app container). Signatures remain until you delete them or remove the app. Recent-file IDs and lock flags live in UserDefaults until changed or the app is deleted. Synced CloudKit records follow your iCloud account and Folio's delete/tombstone behavior.</p>
+<p>Uninstalling Folio removes on-device data. It does not automatically cancel Folio Plus; manage or cancel the subscription in Apple ID, then Subscriptions. iCloud copies may remain in the private CloudKit database until deleted as described above.</p>
+<p>Folio does not create a developer-operated account, so there is no separate delete account flow. Deleting files in My Files and uninstalling the app is how you remove Folio-held copies on the device.</p>
+
+<h2>Children</h2>
+<p>Folio is not directed at children under 13 and does not knowingly collect data from children. It does not include social features or ads.</p>
+
+<h2>International transfers</h2>
+<p>If you enable iCloud sync, Apple may store CloudKit data in regions Apple uses for iCloud. See Apple's iCloud and Privacy documentation.</p>
+
+<h2>Your choices</h2>
+<ul>
+<li>Keep Plus off to avoid CloudKit upload of PDFs.</li>
+<li>Do not import files you do not want Folio to store.</li>
+<li>Disable Face ID lock in Settings; that does not affect PDF file encryption.</li>
+<li>Restore or manage purchases through Apple.</li>
+<li>Export or share a PDF using the system share sheet when you choose.</li>
+</ul>
+
+<h2>Encryption and export</h2>
+<p>Folio does not ship a custom cryptography library. It uses encryption already provided by iOS and Apple services: HTTPS to Apple, CloudKit, LocalAuthentication, and PDFKit standard PDF password encryption when you protect a file. The Info.plist key ITSAppUsesNonExemptEncryption is set to false (exempt / encryption already in the OS). That setting is an export classification; it does not mean PDFs are unencrypted when you set a document password.</p>
+
+<h2>Changes</h2>
+<p>We may update this policy when Folio's data practices change. The Last updated date will change. Material changes should also be reflected in App Store privacy nutrition labels.</p>
+
+<h2>Contact</h2>
+<p>Support email: <a href="mailto:allthingstechplanet@gmail.com">allthingstechplanet@gmail.com</a><br>
+Developer: AllthingsTechPlanet</p>
+<p>Do not send PDF passwords or sensitive documents in an unsolicited email.</p>
+
+<p class="muted">This document is a draft for App Store Review Guideline 5.1.1 and related privacy disclosures. It is not legal advice. Have counsel review it if you publish Folio commercially.</p>
+</body>
+</html>
